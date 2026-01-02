@@ -1,0 +1,25 @@
+{
+  "name": "micro-frontend-app",
+  "version": "1.0.0",
+  "description": "A modern microfrontend application with best practices",
+  "private": true,
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:shell\" \"npm run dev:dashboard\" \"npm run dev:products\"",
+    "dev:shell": "npm run dev --workspace=shell",
+    "dev:dashboard": "npm run dev --workspace=dashboard",
+    "dev:products": "npm run dev --workspace=products",
+    "build": "npm run build --workspaces",
+    "clean": "rimraf packages/*/dist packages/*/node_modules node_modules",
+    "install:all": "npm install && npm install --workspaces",
+    "test": "npm run test --workspaces"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "rimraf": "^5.0.5"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
